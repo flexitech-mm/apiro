@@ -1,72 +1,79 @@
 # Apiro
 
 [![Latest Release](https://img.shields.io/github/v/release/flexitech-mm/apiro?display_name=tag&sort=semver)](https://github.com/flexitech-mm/apiro/releases/latest)
+[![Documentation](https://img.shields.io/badge/docs-flexitech.publicvm.com-indigo)](https://flexitech.publicvm.com/apiro/docs)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/flexitech-mm/apiro/releases/latest)
 [![Issues](https://img.shields.io/github/issues/flexitech-mm/apiro)](https://github.com/flexitech-mm/apiro/issues)
 
-Apiro is an API client from Flexitech MM that keeps your work on your own machine. You can send requests, chain them into visual scenarios and run a local HTTP mock server.
+**Apiro** is a fast, local-first API workspace, visual scenario runner, and local HTTP mock server published by **Flexitech MM**.
 
-This is the public repository for Apiro Desktop and Apiro CLI. You'll find releases and checksums here, and you can report issues. Full documentation will go on the official Apiro website, which is still being built.
+> **About this repository:** This is the official public distribution repository for **Apiro Desktop** and **Apiro CLI** releases, checksums, and community issue tracking. Full documentation is available on the **[official Apiro website](https://flexitech.publicvm.com/apiro/docs)** (`https://flexitech.publicvm.com/apiro/docs`).
 
-## Download and install
+---
 
-Get the latest version from the [Releases page](https://github.com/flexitech-mm/apiro/releases/latest).
+## Download & Install
 
-| Platform | File | Notes |
+Download the latest release for your platform from the **[Releases page](https://github.com/flexitech-mm/apiro/releases/latest)**:
+
+| Platform | Artifact | Notes |
 | --- | --- | --- |
-| Windows (x64) | `Apiro-<version>-windows-x64.msi` or `.exe` | Native installer, runtime included |
-| macOS (Apple Silicon) | `Apiro-<version>-macos-arm64.dmg` | Drag Apiro into `Applications` |
-| Linux (amd64) | `Apiro-<version>-linux-amd64.deb` or `.rpm` | `.deb` for Debian/Ubuntu, `.rpm` for Fedora/RHEL |
-| Apiro CLI (portable) | `apiro-cli-<version>-<os>-<arch>.zip` or `.tar.gz` | Needs Java 17 or later on your `PATH` |
+| **Windows (x64)** | `Apiro-<version>-windows-x64.msi` / `.exe` | Native installer with bundled runtime |
+| **macOS (Apple Silicon)** | `Apiro-<version>-macos-arm64.dmg` | Drag **Apiro** into `Applications` |
+| **Linux (amd64)** | `Apiro-<version>-linux-amd64.deb` / `.rpm` | Debian/Ubuntu (`.deb`) and Fedora/RHEL (`.rpm`) |
+| **Apiro CLI (Portable)** | `apiro-cli-<version>-<os>-<arch>.zip` / `.tar.gz` | Portable archive with bundled runtime (no Java required) |
 
-### Verify your download
+### Verify Checksums
 
-Each release comes with a `SHA256SUMS.txt` file.
+Every release includes a `SHA256SUMS.txt` file:
 
 ```bash
 # macOS / Linux
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 ```
 
-On Windows, get the file's hash and compare it with the matching line in `SHA256SUMS.txt`:
-
 ```powershell
 # Windows (PowerShell)
-Get-FileHash .\Apiro-1.0.0-windows-x64.msi -Algorithm SHA256
+Get-FileHash .\Apiro-1.0.1-windows-x64.msi -Algorithm SHA256
 ```
 
-## What you can do with Apiro
+---
 
-- Organize projects, folders, requests and environments. `${variable}` values are previewed as you work, and secrets are kept separate.
-- View JSON responses as code or as a tree. You can pin a response as a baseline, compare new ones against it (unified or side by side) and look back at earlier runs.
-- Build multi-step API workflows on a diagram, with variable extraction, assertions and CSV/TSV datasets.
-- Run mock servers from the desktop app or the CLI. They support rule specificity, simulated auth, delay and failure rules, and live hit logs.
-- Import and export `.apiro.json`, OpenAPI 3.x / Swagger 2.0, Postman Collection v2.1 and cURL commands. You can also drag a project onto the window to import it.
-- Switch themes and icon packs, or install your own theme plugins from `Settings → Plugins`.
+## Highlights
 
-## Getting started with the desktop app
+- **Local-First Workspaces & Environments:** Organize projects, folders, requests, and environments with live `${variable}` resolution previews and safe secret separation.
+- **Rich Response Inspector:** Inspect JSON in Code or interactive Tree view, pin a baseline response, diff current vs. baseline (Unified or Side-by-Side), and compare historical runs.
+- **Visual Scenarios:** Chain multi-step API workflows on an interactive diagram with variable extraction, assertions, and CSV/TSV datasets.
+- **Built-In HTTP Mock Server:** Run local mock servers directly from Apiro Desktop or CLI with rule specificity, auth simulation, delay/failure rules, and live hit logs.
+- **Interoperability:** Import and export `.apiro.json`, OpenAPI 3.x / Swagger 2.0, Postman Collection v2.1, and `cURL` commands—plus drag-and-drop project import.
+- **Customizable UI:** Switch themes and icon packs or install custom theme plugins from `Settings → Plugins`.
 
-1. Install and open Apiro Desktop.
-2. To try it with sample data, click **Load Sample Project** on the welcome screen (or go to `Help → Load Sample Project`). This opens the Apiro Demo Store.
-3. For a five-step walkthrough of the request tree, environment switcher, response inspector and quick settings, open `Help → Workspace Tour`.
-4. Choose an environment in the top bar, such as `dev`, then click **Run** or press `Ctrl+Enter` (`Cmd+Enter` on macOS).
-5. To bring in existing work, go to `File → Import Project…` or drop an `.apiro.json`, OpenAPI or Postman file onto the window.
+---
 
-### Keyboard shortcuts
+## Quick Start (Desktop)
+
+1. **Launch Apiro Desktop** after installing.
+2. **Try the built-in sample project:** On the welcome screen, click **Load Sample Project** (or go to `Help → Load Sample Project`) to explore the bundled **Apiro Demo Store**.
+3. **Take the 5-step Workspace Tour:** Open `Help → Workspace Tour` anytime for an interactive walkthrough of the request tree, environment switcher, response inspector, and quick settings.
+4. **Send your first request:** Pick an active environment in the top bar (for example `dev`) and press `Ctrl+Enter` (`Cmd+Enter` on macOS) or click **Run**.
+5. **Import existing collections:** Go to `File → Import Project…` (or drag and drop a `.apiro.json`, OpenAPI, or Postman file directly onto the Apiro window).
+
+### Essential Keyboard Shortcuts
 
 | Action | Windows / Linux | macOS |
 | --- | --- | --- |
-| Send the active request | `Ctrl+Enter` | `Cmd+Enter` |
+| Send active request | `Ctrl+Enter` | `Cmd+Enter` |
 | Save changes | `Ctrl+S` | `Cmd+S` |
-| Quick search | `Ctrl+K` | `Cmd+K` |
-| Command palette | `Ctrl+Shift+P` | `Cmd+Shift+P` |
-| Switch between top/bottom and side-by-side layout | `Ctrl+Alt+L` | `Cmd+Option+L` |
-| Show or hide the Requests sidebar | `Ctrl+\` | `Cmd+\` |
-| See all shortcuts | `Ctrl+/` | `Cmd+/` |
+| Quick Search | `Ctrl+K` | `Cmd+K` |
+| Command Palette | `Ctrl+Shift+P` | `Cmd+Shift+P` |
+| Toggle Top/Bottom vs. Side-by-Side split | `Ctrl+Alt+L` | `Cmd+Option+L` |
+| Toggle Requests sidebar | `Ctrl+\` | `Cmd+\` |
+| View all keyboard shortcuts | `Ctrl+/` | `Cmd+/` |
 
-## Getting started with the CLI
+---
 
-Extract the archive for your OS and run `apiro` (`apiro.bat` on Windows).
+## Quick Start (Apiro CLI)
+
+Extract the portable CLI archive for your OS and run `apiro` (or `apiro.exe` on Windows):
 
 ```bash
 # List available projects and requests
@@ -94,14 +101,14 @@ apiro doctor
 apiro help
 ```
 
-## Updates, logs and bug reports
+---
 
-Apiro checks this repository for new releases automatically. You can also check yourself from `Help → Check for Updates…`.
+## Updates, Logs & Bug Reports
 
-Logs are stored on your computer in `~/.apiro/logs/`. To read them, open `Help → View Logs…`. **Export Diagnostics (.zip)** creates a support bundle with tokens, passwords and API keys redacted.
-
-To report a bug or ask for a feature, [open an issue](https://github.com/flexitech-mm/apiro/issues/new). Include your Apiro version (from `Help → About Apiro`) and the steps to reproduce the problem.
+- **Checking for Updates:** Apiro checks this repository's Releases automatically (or anytime via `Help → Check for Updates…`).
+- **Logs & Diagnostics:** Rolling log files are stored locally in `~/.apiro/logs/`. Open `Help → View Logs…` to inspect logs or click **Export Diagnostics (.zip)** to create a support bundle (tokens, passwords, and API keys are automatically redacted).
+- **Report a Bug or Request a Feature:** Open a ticket on the **[Issues page](https://github.com/flexitech-mm/apiro/issues/new)** and attach your Apiro version (`Help → About Apiro`) and steps to reproduce.
 
 ---
 
-Published by Flexitech MM.
+Published by **Flexitech MM**.
