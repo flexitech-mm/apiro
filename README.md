@@ -45,7 +45,7 @@ Get-FileHash .\Apiro-1.0.1-windows-x64.msi -Algorithm SHA256
 - **Visual Scenarios:** Chain multi-step API workflows on an interactive diagram with variable extraction, assertions, and CSV/TSV datasets.
 - **Built-In HTTP Mock Server:** Run local mock servers directly from Apiro Desktop or CLI with rule specificity, auth simulation, delay/failure rules, and live hit logs.
 - **Interoperability:** Import and export `.apiro.json`, OpenAPI 3.x / Swagger 2.0, Postman Collection v2.1, and `cURL` commands—plus drag-and-drop project import.
-- **Customizable UI:** Switch themes and icon packs or install custom theme plugins from `Settings → Plugins`.
+- **Customizable UI:** Switch themes and icon packs or install custom theme plugins from `Settings → Plugins`. Build your own using the [Plugin Author Guide](docs/theme-author-guide.md), [sample plugin](docs/sample-plugin), [JSON schemas](docs/schemas), or browse ready-made plugins at [flexitech.publicvm.com/apiro/plugins](https://flexitech.publicvm.com/apiro/plugins).
 
 ---
 
